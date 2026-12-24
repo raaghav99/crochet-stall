@@ -23,17 +23,23 @@ const lightFor = (rot) => { const c = Math.cos(-rot), s = Math.sin(-rot); return
 export const egg = (R) => (t) => R * Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 2));
 
 /** A stuffed shape worked in the round. r(t) is its radius from top (t=0) to bottom (t=1). colourAt(t) can add stripes. */
-function solid(ctx, { x, y, h, r, rot = 0, c, s = 11, colourAt }) {
-  const base = rgb(c), L = lightFor(rot);
+function solid(ctx, { x, y, h, r, rot = 0, c, s = 11, colourAt, upTo = Infinity }) {
+  const base = rgb(c), L = lightFor(rot), rows = Math.max(3, Math.round(h / (s * 0.84)));
+  const around = (t) => Math.max(6, Math.round((2 * Math.PI * r(t)) / (s * 0.98)));
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  if (upTo < Infinity) { // part-made: nothing shows below the round being worked
+    let left = upTo, j = 0; while (j < rows && left >= around((j + 0.5) / rows)) left -= around((j++ + 0.5) / rows);
+    ctx.beginPath(); ctx.rect(-h * 2, -h, h * 4, h / 2 + (j / rows) * h); ctx.clip();
+  }
   ctx.fillStyle = css(tone(base, 0.1)); ctx.beginPath();
   for (let i = 0; i <= 40; i++) ctx.lineTo(-r(i / 40), (i / 40 - 0.5) * h);
   for (let i = 40; i >= 0; i--) ctx.lineTo(r(i / 40), (i / 40 - 0.5) * h);
   ctx.fill();
-  const rows = Math.max(3, Math.round(h / (s * 0.84)));
+  let used = 0;
   for (let j = 0; j < rows; j++) {
     const t = (j + 0.5) / rows, R = r(t), slope = (r(clamp(t + 0.03)) - r(clamp(t - 0.03))) / (0.06 * h);
-    const len = Math.hypot(1, slope), n = Math.max(6, Math.round((2 * Math.PI * R) / (s * 0.98))), col = colourAt ? rgb(colourAt(t) || c) : base;
+    const len = Math.hypot(1, slope), n = around(t), col = colourAt ? rgb(colourAt(t) || c) : base;
+    used += n; if (used > upTo) break;
     for (let k = 0; k < n; k++) {
       const th = (2 * Math.PI * (k + (j % 2) / 2)) / n, cz = Math.cos(th), sx = Math.sin(th);
       if (cz < 0.1) continue;
@@ -140,11 +146,12 @@ const DRAW = {
     solid(ctx, { x: 238, y: 112, h: 152, r: petal(38), rot: 0.17, c, s: 10 });
     solid(ctx, { x: 201, y: 126, h: 136, r: petal(43), c, s: 10 });
   },
-  octopus(ctx, c) {
+  octopus(ctx, c, off = () => [0, 0]) { // off(i) moves arm i away from the body, for the sewing animation
     shadow(ctx, 200, 380, 165);
+    const arm = (p, i) => { ctx.save(); ctx.translate(...off(i)); cord(ctx, p, thin, c, 10); ctx.restore(); };
     const thin = (t) => 21 - 11 * t;
-    [[[150, 262], [92, 270], [40, 300], [44, 350]], [[250, 262], [308, 270], [360, 300], [356, 350]], [[172, 270], [140, 320], [96, 330], [100, 372]], [[228, 270], [260, 320], [304, 330], [300, 372]]].forEach((p) => cord(ctx, p, thin, c, 10));
-    [[[186, 272], [176, 330], [150, 340], [164, 374]], [[214, 272], [224, 330], [250, 340], [236, 374]]].forEach((p) => cord(ctx, p, thin, c, 10));
+    [[[150, 262], [92, 270], [40, 300], [44, 350]], [[250, 262], [308, 270], [360, 300], [356, 350]], [[172, 270], [140, 320], [96, 330], [100, 372]], [[228, 270], [260, 320], [304, 330], [300, 372]]].forEach((p, i) => arm(p, i));
+    [[[186, 272], [176, 330], [150, 340], [164, 374]], [[214, 272], [224, 330], [250, 340], [236, 374]]].forEach((p, i) => arm(p, i + 4));
     solid(ctx, { x: 200, y: 168, h: 238, r: (t) => 112 * Math.sqrt(Math.max(0, 1 - (2 * clamp(t * 0.93) - 1) ** 2)) * (1 - 0.14 * t), c, s: 12 });
     eye(ctx, 162, 196, 11.5); eye(ctx, 238, 196, 11.5); blush(ctx, 138, 220, 15); blush(ctx, 262, 220, 15); smile(ctx, 200, 204, 13);
   },
@@ -206,4 +213,18 @@ export function drawSquare(canvas, colours, done, ink) {
   const ctx = prepare(canvas, 100);
   if (done < colours.length && ink) chart(ctx, 50, 50, 96, colours.length, ink);
   if (done > 0) granny(ctx, 50, 50, 98, colours, done);
+}
+
+/** How many stitches a ball of this drawing size takes when each stitch is s wide. */
+export function ballStitches(s) { const h = 300, rows = Math.max(3, Math.round(h / (s * 0.84))); let n = 0; for (let j = 0; j < rows; j++) n += Math.max(6, Math.round((2 * Math.PI * egg(150)((j + 0.5) / rows)) / (s * 0.98))); return n; }
+/** A ball with only its first stitches worked, from the top round down. */
+export function drawBall(canvas, colour, s, stitches) {
+  const ctx = prepare(canvas, 340);
+  ctx.strokeStyle = '#8FA6B6'; ctx.lineWidth = 2; ctx.setLineDash([3, 8]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(170, 170, 150, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  solid(ctx, { x: 170, y: 170, h: 300, r: egg(150), c: colour, s, upTo: stitches });
+}
+/** An octopus with its first arms sewn on and the rest waiting around it. sewn runs from 0 to 6. */
+export function drawSewing(canvas, colour, sewn) {
+  const ctx = prepare(canvas, 500), away = [[-52, -30], [52, -30], [-46, 34], [46, 34], [-14, 44], [14, 44]];
+  ctx.translate(50, 36); DRAW.octopus(ctx, colour, (i) => away[i].map((v) => v * (1 - clamp(sewn - i))));
 }

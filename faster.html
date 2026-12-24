@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making more in a week | Crochet stall</title>
+<meta name="description" content="Animated guide to clearing a full crochet order list: batches, a helper, thicker yarn and fewer seams.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/plain.css">
+<link rel="stylesheet" href="css/faster.css">
+</head>
+<body>
+<p class="preview"><span>A guide for the maker</span><span><a href="backoffice.html">Back office</a>&ensp;<a href="./">All pages</a></span></p>
+<main class="wrap guide">
+<h1>Make more in the same week</h1>
+<p class="lede">The same six octopuses, made three ways. Watch which one finishes first.</p>
+
+<div class="race" id="race"></div>
+<ul class="keys" id="keys"></ul>
+<div class="controls"><button class="btn" type="button" id="again">Play again</button><p id="sum" role="status"></p></div>
+<p class="urgent">Full right now? First <a href="backoffice.html#settings">pause new orders</a>, then tell waiting customers an honest date. Being full is also a good moment to raise prices.</p>
+
+<section>
+<h2>Use your own times</h2>
+<p>The minutes below are only an example. Time one piece from start to finish and the race above will use your numbers.</p>
+<div class="timer" id="timer"></div>
+<form class="times" id="times"></form>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<section id="yarn">
+<h2>Thicker yarn, fewer stitches</h2>
+<p>Both balls are the same size and worked at the same speed. Bigger stitches cover the ball sooner.</p>
+<div class="controls"><label class="slide">Stitch size <input type="range" id="size" min="1.25" max="2" step="0.25" value="1.5"><output id="sizeText"></output></label></div>
+<div class="duo">
+<figure><canvas id="thin" role="img" aria-label="A ball worked in the usual yarn"></canvas><figcaption><h3>Usual yarn</h3><p id="thinText"></p></figcaption></figure>
+<figure><canvas id="thick" role="img" aria-label="The same ball worked in thicker yarn"></canvas><figcaption><h3>Thicker yarn, bigger hook</h3><p id="thickText"></p></figcaption></figure>
+</div>
+<p class="note">Try it on one piece before changing everything. Thick stitches can be a little slower each, the yarn costs differently, and the piece looks chunkier.</p>
+</section>
+
+<section id="seams">
+<h2>Choose patterns with less sewing</h2>
+<p>An octopus made in parts has six arms to sew on. A pattern worked in one piece has none.</p>
+<div class="duo">
+<figure><canvas id="parts" role="img" aria-label="An octopus having its arms sewn on one by one"></canvas><figcaption><h3>Made in parts</h3><p id="partsText"></p></figcaption></figure>
+<figure><canvas id="whole" role="img" aria-label="An octopus worked in one piece"></canvas><figcaption><h3>Made in one piece</h3><p>No arms to sew</p></figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>What to buy, and what to skip</h2>
+<div class="lists">
+<div><h3>Worth it</h3><dl>
+<dt>A hook with a soft, thick handle</dt><dd>Kinder to the hand on long days.</dd>
+<dt>Stitch markers and a row counter</dt><dd>Less counting again from the start.</dd>
+<dt>Long pins</dt><dd>Hold every part in place before sewing.</dd>
+<dt>Safety eyes</dt><dd>Quicker than stitched eyes. Never use them on toys for babies.</dd>
+</dl></div>
+<div><h3>Skip for now</h3><dl>
+<dt>A “crochet machine” for toys or flowers</dt><dd>The ones sold for home use knit, they do not crochet. We found no machine on sale that makes crochet toys.</dd>
+<dt>A round knitting machine</dt><dd>Useful only for beanies, scarves and tubes, from about ₹5,700. Sell those as machine knitted, not as handmade crochet.</dd>
+<dt>A yarn winder</dt><dd>Only helps if yarn arrives in loose loops and not in balls.</dd>
+</dl></div>
+</div>
+</section>
+
+<section>
+<h2>Before going faster</h2>
+<p>Pain in the wrist or fingers means rest, not longer hours. If a helper will make pieces from a bought pattern, check that its seller allows that.</p>
+</section>
+</main>
+<script type="module" src="js/faster.js"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ The name "Gola", the pieces, the prices and the orders are all stand-ins. Orders
 | `blanket.html`, `stall.html`, `single.html` | The three looks |
 | `track.html` | Order tracking and feedback |
 | `backoffice.html` | Orders, weekly slots, feedback, visitors, Excel, settings |
+| `faster.html` | Animated guide for the owner: how to make more in a week |
 | `ideas.html` | Next steps, costs, questions for the owner |
 
 ## Change things

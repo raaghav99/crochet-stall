@@ -1,0 +1,22 @@
+:root { --crochet: #C8255E; --stuff: #C98500; --sew: #2A78D6; --pack: #1E8A5A; }
+.guide > section { margin-top: 4.5rem; } .guide h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); } .guide h2 + p { margin-top: .7rem; }
+.guide h1 { max-width: 15ch; }
+.urgent { background: #FFD766; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1.5rem; max-width: 62ch; }
+.race { margin-top: 1.5rem; display: grid; gap: 1.6rem; }
+.lane { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; align-items: end; }
+.lane h3 { font-size: 1.4rem; } .lane .clock { font: 400 1.6rem/1.1 var(--display); text-align: right; font-variant-numeric: tabular-nums; } .lane .doing { color: #5A4460; }
+.lane .saved { text-align: right; font-weight: 600; }
+.made { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 60px)); gap: .25rem .75rem; margin-top: .25rem; }
+.made canvas { opacity: .16; filter: grayscale(1); } .made .ok { opacity: 1; filter: none; animation: pop .35s ease-out; } @keyframes pop { from { transform: scale(.7); } 60% { transform: scale(1.12); } }
+.track { grid-column: 1 / -1; position: relative; height: 22px; margin-top: 4px; } .track.two { height: 48px; }
+.track i { position: absolute; height: 22px; border-radius: 3px; background: var(--c); box-shadow: inset -2px 0 0 var(--page); } .track i.swap { background: #A9B9C5; } .track i.w1 { top: 26px; }
+.keys { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; list-style: none; margin-top: 1.5rem; } .keys li { display: flex; gap: .5rem; align-items: center; } .keys i, .times i { width: 16px; height: 16px; border-radius: 4px; background: var(--c); flex: none; }
+.controls { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 1.5rem; } .times .field span { display: flex; align-items: center; gap: .45rem; }
+.timer { margin-top: 1.5rem; background: #fff; border-radius: 16px; padding: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; } .timer .big { font: 400 2.75rem/1 var(--display); font-variant-numeric: tabular-nums; } .timer .controls { margin: 0; }
+.verdict { margin-top: 1.5rem; font-size: 1.1875rem; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin-top: 1.5rem; } .duo figure { text-align: center; } .duo canvas { max-width: 330px; margin: 0 auto .75rem; } .duo h3 { font-size: 1.35rem; } .duo figcaption p { margin-inline: auto; font-variant-numeric: tabular-nums; }
+.slide { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; font-weight: 600; } .slide input { width: 220px; accent-color: var(--action); min-height: 44px; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin-top: 1.5rem; } .lists h3 { font-size: 1.35rem; } .lists dt { font-weight: 600; margin-top: .9rem; }
+.guide .note { margin-top: 1rem; }
+@media (max-width: 760px) { .guide > section { margin-top: 3.25rem; } .times { grid-template-columns: 1fr 1fr; } .lists { grid-template-columns: 1fr; } .duo { gap: 1rem; } .duo h3 { font-size: 1.15rem; } .made { gap: .25rem; } .lane { gap: .25rem .75rem; } .lane h3 { font-size: 1.2rem; } .lane .clock { font-size: 1.3rem; } }
