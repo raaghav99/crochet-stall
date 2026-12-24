@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gola: a crochet stall that takes orders</title>
+<meta name="description" content="Crochet flowers, soft toys, keyrings, coasters and bags, made to order by one person. See which weeks are free and book a slot.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/stall.css">
+</head>
+<body>
+<p class="preview"><span>Preview with sample pieces, prices and orders.</span><a href="./">All pages</a></p>
+<header class="stall-top">
+  <div class="awning" aria-hidden="true"></div>
+  <div class="wrap sign"><h1>Gola</h1><p>Crochet from one pair of hands. Take anything off the shelf to order it.</p><p class="board" id="board"></p></div>
+</header>
+<main>
+<ul class="shelves wrap" id="shelves"></ul>
+<section class="counter"><div class="wrap">
+  <div><h2>Need a lot of them?</h2><p id="bigtext"></p><a class="btn" id="bigmail">Email a big order</a></div>
+  <div><h2>Already ordered?</h2><p>Your order number shows where your piece is in the queue.</p><a class="btn" href="track.html">Track an order</a></div>
+</div>
+<div class="wrap" id="feedback" hidden><h2>From people who ordered</h2><div class="said"></div></div>
+</section>
+</main>
+<script type="module" src="js/stall.js"></script>
+</body>
+</html>

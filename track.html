@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track an order | Gola</title>
+<meta name="description" content="Enter your order number to see when your crochet piece will be made.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/plain.css">
+</head>
+<body>
+<p class="preview"><span>Preview with sample pieces, prices and orders.</span><a href="./">All pages</a></p>
+<main class="wrap narrow">
+<h1>Track an order</h1>
+<form id="find" class="find"><label class="field">Order number<input name="order" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label><button class="btn">Find order</button></form>
+<p id="hint">Try a sample: <a href="?order=TRY004">TRY004</a> is being made, <a href="?order=TRY001">TRY001</a> is finished.</p>
+<section id="result" aria-live="polite"></section>
+</main>
+<script type="module" src="js/track.js"></script>
+</body>
+</html>

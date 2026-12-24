@@ -1,0 +1,14 @@
+:root { --page: #fff; --ink: #251330; --action: #251330; --display: 'Funnel Display', sans-serif; --body: 'Funnel Sans', sans-serif; --display-weight: 700; }
+html { scroll-snap-type: y proximity; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: baseline; gap: 1.5rem; background: #fff; padding: .8rem clamp(1.25rem, 4vw, 4rem); }
+.bar h1 { font-size: 1.6rem; } .bar p { margin-right: auto; max-width: none; } .bar a { font-weight: 600; }
+.one { --action: var(--ink); min-height: calc(100svh - 56px); scroll-snap-align: start; scroll-margin-top: 56px; background: var(--field); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 1rem 2rem; padding: 2rem clamp(1.25rem, 4vw, 4rem); overflow: hidden; }
+.one:nth-child(even) .art { order: -1; }
+.one .art { width: min(100%, 78svh); margin: auto; }
+.one h2 { font-size: clamp(2.8rem, 7.4vw, 7rem); line-height: .92; letter-spacing: -.035em; }
+.one .about { font-size: 1.3rem; line-height: 1.45; margin-top: 1.5rem; max-width: 30ch; }
+.dots { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: 1.5rem; } .dots legend { position: absolute; clip-path: inset(50%); }
+.one .swatch input:checked + span { box-shadow: 0 0 0 3px var(--field), 0 0 0 6px var(--ink); }
+.one .btn { color: var(--field); font-size: 1.2rem; }
+.end { background: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 3rem; padding: 4rem clamp(1.25rem, 4vw, 4rem); } .end h2 { font-size: 2.4rem; margin-bottom: .5rem; } .end .btn { margin-top: 1.2rem; } .said { display: grid; gap: 1.25rem; } .said footer { font-weight: 600; }
+@media (max-width: 760px) { .bar { flex-wrap: wrap; gap: 0 1rem; } .bar p { order: 3; width: 100%; font-size: 1rem; } .bar h1 { margin-right: auto; } .one { grid-template-columns: 1fr; align-content: center; min-height: calc(100svh - 84px); scroll-margin-top: 84px; } .one .art, .one:nth-child(even) .art { order: -1; width: min(100%, 46svh); } .one .about { margin-top: .8rem; font-size: 1.1rem; } .dots { margin-block: 1rem; } }

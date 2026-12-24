@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas and costs for the crochet stall</title>
+<meta name="description" content="Next steps, running costs and questions for the crochet stall website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/plain.css">
+</head>
+<body>
+<p class="preview"><span>Planning page</span><a href="./">All pages</a></p>
+<main class="wrap ideas">
+<h1>Ideas and costs</h1>
+<p class="lede">The preview runs inside your browser. The next step gives it a real database, so orders from any phone reach her.</p>
+
+<section><h2>Working in the preview</h2><dl>
+<dt>Automatic queue</dt><dd>Each order takes the soonest free slot. When a week is full, the next order goes to the week after. A promised week never moves on its own.</dd>
+<dt>Days off</dt><dd>She can take a week off. Orders already in it move to the next free slots with one press.</dd>
+<dt>Big orders by email</dt><dd>Above a size she sets, the site opens an email to her with the order already written out.</dd>
+<dt>Free customer updates</dt><dd>“Message” opens WhatsApp or email with the text ready. She only presses send.</dd>
+<dt>Feedback she controls</dt><dd>Customers send it after delivery. It appears on the site when she chooses to show it.</dd>
+</dl></section>
+
+<section><h2>Next: make it real</h2><ol>
+<li>Choose a look, then replace the name, pieces, prices and drawings with hers.</li>
+<li>Move the site to Cloudflare with a database, so two people can never take the same slot.</li>
+<li>Put the back office behind a sign-in: a one-time code sent to her email, with no password to forget.</li>
+<li>Email her for each new order, and send her an Excel file of all orders every month.</li>
+<li>Block spam orders with Cloudflare’s free check on the order form.</li>
+</ol></section>
+
+<section><h2>Being found on Google</h2><dl>
+<dt>A page for each piece</dt><dd>People search for “crochet tulip bouquet”, so each piece needs its own page with a photo, price and size.</dd>
+<dt>Google Business Profile</dt><dd>Free, and puts the stall on Maps for people nearby. For a local stall this will probably bring more people than anything on the site.</dd>
+<dt>Product details for search</dt><dd>Price, stock and real ratings written so Google can show them in results.</dd>
+<dt>Link previews</dt><dd>A good picture and title when someone shares the site on WhatsApp or Instagram.</dd>
+</dl><p>The preview is hidden from Google on purpose, so sample prices never show up in a search.</p></section>
+
+<section><h2>Later, if she wants it</h2><dl>
+<dt>Slots by size</dt><dd>A keyring and a blanket are not the same work. Large pieces could take two or three slots.</dd>
+<dt>A deposit by UPI</dt><dd>A small payment when booking cuts down on people who order and disappear.</dd>
+<dt>QR code for the stall</dt><dd>A printed card: “Sold out? Book yours here.”</dd>
+<dt>Waiting list</dt><dd>When every week is full, people leave a contact and hear when a slot opens.</dd>
+<dt>Festival dates</dt><dd>A last date to order for Diwali, Rakhi or Christmas, shown on the front page.</dd>
+<dt>Custom requests</dt><dd>Customers attach a picture of what they have in mind, and she replies with a price.</dd>
+</dl></section>
+
+<section><h2>What it costs</h2><div class="scroll"><table class="cost">
+<thead><tr><th scope="col">Stage</th><th scope="col">Cost</th><th scope="col">What she gets</th></tr></thead><tbody>
+<tr><th scope="row">Now</th><td>Free</td><td>This preview on GitHub Pages.</td></tr>
+<tr><th scope="row">First real orders</th><td>Free on Cloudflare</td><td>100,000 requests a day and a 500 MB database, which is room for hundreds of thousands of orders.</td></tr>
+<tr><th scope="row">Own address</th><td>The yearly domain fee</td><td>Her own name in the address, and new-order emails to her inbox at no extra cost.</td></tr>
+<tr><th scope="row">Automatic emails to customers</th><td>$5 a month</td><td>Cloudflare’s paid plan, with 3,000 emails a month included. Until then, the free WhatsApp messages do this job.</td></tr>
+</tbody></table></div>
+<p>The database will not fill up for years, so the monthly Excel file is there as her own backup. A bigger cloud is only worth it if she outgrows the $5 plan.</p>
+<p class="note">Checked on 24 December 2026: <a href="https://developers.cloudflare.com/workers/platform/pricing/">Workers pricing</a>, <a href="https://developers.cloudflare.com/d1/platform/limits/">database limits</a>, <a href="https://developers.cloudflare.com/email-service/platform/pricing/">email pricing</a>.</p></section>
+
+<section><h2>What we need from her</h2><ol>
+<li>Which look does she like?</li>
+<li>The stall’s name, and the email for big orders.</li>
+<li>Her pieces, with prices, sizes and colours. One daylight photo of each on a plain background is enough.</li>
+<li>How many orders can she finish in a week, and how many pieces make an order “big”?</li>
+<li>Do customers collect from the stall, or does she post orders? When do they pay?</li>
+</ol></section>
+</main>
+</body>
+</html>
